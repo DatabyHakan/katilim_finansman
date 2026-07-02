@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katılım Finansman | Kâr Payı Karşılaştırma</title>
+    <meta name="description" content="Katılım bankalarının ihtiyaç finansmanı kâr payı oranlarını karşılaştırın. Vergiler ve masraflar dahil gerçek toplam geri ödemeyi görün.">
+
+    <!-- Modern yazı tipi için Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Stil dosyası -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- KARARTMA KATMANI -->
+    <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+    <!-- YAN MENÜ -->
+    <div class="sidebar" id="sidebar">
+        <span class="close-menu" onclick="toggleMenu()">&times;</span>
+        <div class="sidebar-title">Katılım Finansı Menü</div>
+
+        <!-- Finansman Kategorisi -->
+        <div class="menu-category">
+            <div class="category-header" onclick="toggleCategory('finansman-sub')">
+                Finansman Kategorisi <span>&#9660;</span>
+            </div>
+            <ul class="menu-sub-list" id="finansman-sub">
+                <li><a href="#">İhtiyaç Finansmanı</a></li>
+                <li><a href="#">Konut Finansmanı</a></li>
+                <li><a href="#">Taşıt Finansmanı</a></li>
+                <li><a href="#">Kobi Finansmanı</a></li>
+            </ul>
+        </div>
+
+        <!-- Yatırım/Mevduat Kategorisi -->
+        <div class="menu-category">
+            <div class="category-header" onclick="toggleCategory('yatirim-sub')">
+                Yatırım / Katılma Hesabı <span>&#9660;</span>
+            </div>
+            <ul class="menu-sub-list hidden" id="yatirim-sub">
+                <li><a href="#">TL Katılma Hesabı</a></li>
+                <li><a href="#">Döviz Katılma Hesabı</a></li>
+                <li><a href="#">Altın Katılma Hesabı</a></li>
+                <li><a href="#">Katılım Endeksi Fonları</a></li>
+                <li><a href="#">Kira Sertifikaları (Sukuk)</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- HEADER / ÜST KISIM -->
+    <header>
+        <button class="menu-btn" onclick="toggleMenu()">&#9776; Menü</button>
+        <div class="logo">
+            <span class="katilim">katılım</span><span class="finansman">finansman</span>
+        </div>
+    </header>
+
+    <!-- HERO / HESAPLAMA ALANI -->
+    <div class="hero-section">
+        <h2 id="hero-title">100.000 TL 12 Ay Vadeli İhtiyaç Finansmanı Kâr Payı Oranları</h2>
+
+        <div class="search-block">
+            <div class="input-group">
+                <label for="amountInput">Finansman Tutarı (TL)</label>
+                <input type="number" id="amountInput" value="100000" oninput="calculateRates()">
+            </div>
+            <div class="input-group">
+                <label for="expirySelect">Vade (Ay)</label>
+                <select id="expirySelect" onchange="calculateRates()">
+                    <option value="6">6 Ay</option>
+                    <option value="12" selected>12 Ay</option>
+                    <option value="24">24 Ay</option>
+                    <option value="36">36 Ay</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Tutar doğrulama uyarısı -->
+        <div class="amount-warning" id="amount-warning"></div>
+    </div>
+
+    <!-- ANA İÇERİK KONTEYNERİ -->
+    <div class="main-container">
+
+        <!-- Liste Bilgisi -->
+        <div class="list-info">
+            <h3 id="list-title">100.000 TL 12 Ay Vadeli İhtiyaç Finansmanları</h3>
+            <div class="date" id="current-date">Güncellenme Tarihi: Yükleniyor...</div>
+        </div>
+
+        <!-- BANKA KARTLARI (app.js tarafından dinamik doldurulur) -->
+        <div id="bank-list-container"></div>
+
+        <!-- SIK SORULANLAR VE HABERLER SEKSİYONU -->
+        <div class="info-grid">
+
+            <!-- Sık Sorulan Sorular -->
+            <div>
+                <div class="section-title">Sıkça Sorulan Sorular</div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Katılım finansmanının banka kredisinden farkı nedir?</div>
+                    <div class="faq-answer">Katılım bankacılığında faiz uygulanmaz. Banka ihtiyacınız olan malı veya hizmeti peşin satın alır, üzerine kâr payı koyarak size vadeli olarak satar.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Toplam geri ödeme neden kâr payından fazla çıkıyor?</div>
+                    <div class="faq-answer">Sitemizdeki toplam geri ödeme tutarı her şey dahildir: kâr payının üzerine yasal olarak eklenen KKDF (%15), BSMV (%15) ve tahsis ücreti hesaba katılır. "Detaylandır" seçeneğiyle dağılımı grafik üzerinde görebilirsiniz.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Kâr payı oranları vadeye göre değişir mi?</div>
+                    <div class="faq-answer">Evet, tercih ettiğiniz geri ödeme vadesine (6, 12, 24 ay vb.) göre fon havuzlarının kârlılık oranları doğrultusunda değişiklik gösterir.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Katılım endeksi nedir?</div>
+                    <div class="faq-answer">Borsa İstanbul'da işlem gören ve katılım finans ilkelerine (faizsizlik, helal kazanç vb.) uygun faaliyet gösteren şirketlerin hisselerinden oluşan endekstir.</div>
+                </div>
+            </div>
+
+            <!-- Son Haberler -->
+            <div>
+                <div class="section-title">Katılım Finansından Son Haberler</div>
+
+                <div class="news-item">
+                    <div class="news-badge">YENİ</div>
+                    <div class="news-details">
+                        <h4>Dijital Katılım Bankacılığı Yaygınlaşıyor</h4>
+                        <p>Şubeye gitmeden, tamamen mobil üzerinden katılma hesabı açma oranları bu yıl %45 artış gösterdi.</p>
+                    </div>
+                </div>
+
+                <div class="news-item">
+                    <div class="news-badge">FON</div>
+                    <div class="news-details">
+                        <h4>Kira Sertifikalarına (Sukuk) Yoğun İlgi</h4>
+                        <p>Hazine Müsteşarlığı tarafından ihraç edilen yeni nesil faizsiz kira sertifikaları yatırımcıların gözdesi oldu.</p>
+                    </div>
+                </div>
+
+                <div class="news-item">
+                    <div class="news-badge">ANALİZ</div>
+                    <div class="news-details">
+                        <h4>Altın Hesaplarında Kâr Payı Getirileri Yükselişte</h4>
+                        <p>Yılın ilk yarısında altın korumalı katılım fonları, alternatif piyasalara göre istikrarlı bir grafik çizdi.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- SCRIPT DOSYALARI: önce veri, sonra motor -->
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

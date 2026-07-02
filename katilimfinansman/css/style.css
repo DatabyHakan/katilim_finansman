@@ -1,0 +1,519 @@
+/* --- GENEL SIFIRLAMA VE TEMEL TASARIM --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #f4f6f9;
+    color: #333;
+}
+
+/* --- ÜST BİLGİ / HEADER --- */
+header {
+    background-color: #ffffff;
+    padding: 15px 5%;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.menu-btn {
+    background: #002f6c;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.menu-btn:hover {
+    background: #001f4d;
+}
+
+.logo {
+    margin-left: 30px;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.logo .katilim {
+    color: #002f6c; /* Lacivert */
+}
+
+.logo .finansman {
+    color: #2e7d32; /* Çok koyu olmayan koyu yeşil */
+}
+
+/* --- YAN MENÜ (SIDEBAR) --- */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -300px;
+    width: 300px;
+    height: 100%;
+    background: #ffffff;
+    box-shadow: 5px 0 15px rgba(0,0,0,0.1);
+    transition: 0.4s ease;
+    z-index: 150;
+    padding: 30px 20px;
+    overflow-y: auto;
+}
+
+.sidebar.active {
+    left: 0;
+}
+
+.close-menu {
+    float: right;
+    font-size: 24px;
+    cursor: pointer;
+    color: #777;
+}
+
+.sidebar-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: #002f6c;
+    border-bottom: 2px solid #f4f6f9;
+    padding-bottom: 10px;
+}
+
+.menu-category {
+    margin-bottom: 20px;
+}
+
+.category-header {
+    font-weight: 600;
+    color: #333;
+    padding: 8px 0;
+    display: flex;
+    justify-content: space-between;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+}
+
+.menu-sub-list {
+    list-style: none;
+    padding-left: 15px;
+    margin-top: 10px;
+}
+
+.menu-sub-list li {
+    padding: 6px 0;
+}
+
+.menu-sub-list li a {
+    text-decoration: none;
+    color: #666;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.menu-sub-list li a:hover {
+    color: #2e7d32;
+    padding-left: 5px;
+}
+
+/* Menü açık/kapalı kontrol sınıfları */
+.hidden { display: none; }
+
+/* Arka Plan Karartma */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    display: none;
+    z-index: 140;
+}
+
+.overlay.active { display: block; }
+
+/* --- HERO BÖLÜMÜ (HESAPLAMA ALANI) --- */
+.hero-section {
+    background: linear-gradient(135deg, #002f6c 0%, #1b5e20 100%);
+    padding: 40px 5%;
+    color: white;
+    text-align: center;
+}
+
+.hero-section h2 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+.search-block {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    gap: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.input-group {
+    flex: 1;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    color: #666;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.input-group input, .input-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+    outline: none;
+}
+
+.input-group input:focus, .input-group select:focus {
+    border-color: #2e7d32;
+}
+
+/* --- SONUÇ LİSTESİ / BANKALAR --- */
+.main-container {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.list-info {
+    margin-bottom: 20px;
+}
+
+.list-info h3 {
+    font-size: 20px;
+    color: #002f6c;
+}
+
+.list-info .date {
+    font-size: 13px;
+    color: #777;
+    margin-top: 5px;
+}
+
+.bank-card {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 15px;
+    display: grid;
+    grid-template-columns: 2fr 1.5fr 1.5fr 1.5fr 1.5fr;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    border-left: 5px solid #2e7d32;
+    transition: 0.2s;
+}
+
+.bank-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.bank-name {
+    font-weight: 700;
+    color: #002f6c;
+    font-size: 16px;
+}
+
+.bank-info-title {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 3px;
+}
+
+.bank-info-value {
+    font-weight: 600;
+    font-size: 15px;
+    color: #333;
+}
+
+.bank-profit {
+    color: #2e7d32;
+    font-weight: 700;
+}
+
+.apply-btn {
+    background: #2e7d32;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.apply-btn:hover {
+    background: #1b5e20;
+}
+
+/* --- SIK SORULANLAR VE HABERLER --- */
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 40px;
+    border-top: 2px solid #e0e0e0;
+    padding-top: 30px;
+}
+
+.section-title {
+    font-size: 18px;
+    color: #002f6c;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.faq-item {
+    background: white;
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.faq-question {
+    font-weight: 600;
+    font-size: 14px;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.faq-answer {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.4;
+}
+
+.news-item {
+    display: flex;
+    gap: 15px;
+    background: white;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.news-badge {
+    background: #e8f5e9;
+    color: #2e7d32;
+    padding: 10px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 50px;
+}
+
+.news-details h4 {
+    font-size: 14px;
+    color: #333;
+    margin-bottom: 4px;
+}
+
+.news-details p {
+    font-size: 12px;
+    color: #777;
+}
+
+/* ============================================================
+   YENİ EKLENEN BİLEŞENLER (mevcut tasarıma dokunulmadı)
+   - Kart sarmalayıcı, Detaylandır butonu, detay paneli,
+     donut grafik, uyarı mesajı, "en uygun" rozeti
+   ============================================================ */
+
+/* Kart + detay panelini birlikte tutan sarmalayıcı */
+.bank-card-wrapper {
+    margin-bottom: 15px;
+}
+
+/* Sarmalayıcı içindeyken kartın kendi alt boşluğunu sıfırla
+   (boşluğu artık sarmalayıcı yönetiyor, görünüm birebir aynı) */
+.bank-card-wrapper .bank-card {
+    margin-bottom: 0;
+    border-radius: 8px 8px 0 0;
+}
+
+/* Detaylandır aç/kapa şeridi */
+.detail-toggle {
+    display: block;
+    width: 100%;
+    background: #ffffff;
+    border: none;
+    border-top: 1px solid #f0f0f0;
+    border-left: 5px solid #2e7d32;
+    border-radius: 0 0 8px 8px;
+    padding: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #2e7d32;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.detail-toggle:hover {
+    background: #e8f5e9;
+}
+
+/* Detay paneli (varsayılan kapalı) */
+.detail-panel {
+    display: none;
+    background: #fbfdfb;
+    border-left: 5px solid #2e7d32;
+    border-radius: 0 0 8px 8px;
+    padding: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.detail-panel.open {
+    display: block;
+}
+
+.detail-flex {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* Donut grafik: conic-gradient JS tarafından basılır */
+.donut-chart {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.donut-hole {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 110px;
+    height: 110px;
+    background: #fbfdfb;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.donut-hole-label {
+    font-size: 11px;
+    color: #888;
+}
+
+.donut-hole-value {
+    font-size: 14px;
+    font-weight: 700;
+    color: #002f6c;
+}
+
+/* Grafik yanındaki değer listesi */
+.detail-legend {
+    min-width: 260px;
+}
+
+.legend-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px solid #eef2ee;
+    font-size: 13px;
+}
+
+.legend-row:last-child {
+    border-bottom: none;
+}
+
+.legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+.legend-name {
+    color: #555;
+    flex: 1;
+}
+
+.legend-value {
+    font-weight: 600;
+    color: #333;
+}
+
+.legend-value small {
+    color: #999;
+    font-weight: 500;
+}
+
+/* Toplam geri ödeme altındaki bilgi notu */
+.all-inclusive-note {
+    font-size: 10.5px;
+    color: #999;
+    margin-top: 2px;
+}
+
+/* En uygun teklif rozeti */
+.best-badge {
+    display: inline-block;
+    background: #e8f5e9;
+    color: #2e7d32;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
+/* Tutar doğrulama uyarısı */
+.amount-warning {
+    display: none;
+    background: #fdecea;
+    color: #c62828;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 10px 15px;
+    border-radius: 6px;
+    max-width: 800px;
+    margin: 15px auto 0;
+    text-align: left;
+}
